@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import multer from "multer";
 import { prisma } from "../lib/prisma.js";
 import { uploadBuffer } from "../lib/cloudinary.js";
-import { wrap, slugify, num, log, shapeProduct } from "../lib/util.js";
+import { wrap, slugify, num, log, shapeProduct, cleanHtml } from "../lib/util.js";
 import { auth, staff, adminOnly } from "../middleware/auth.js";
 import { restock } from "./orders.js";
 
@@ -115,7 +115,7 @@ r.post(
 const productData = (b) => ({
   title: b.title,
   slug: slugify(b.slug || b.title),
-  description: b.description || null,
+  description: cleanHtml(b.description),
   brandId: b.brandId || null,
   categoryId: b.categoryId,
   ageGroup: b.ageGroup || null,
